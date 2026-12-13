@@ -130,3 +130,125 @@ DROP FOREIGN KEY FK_Transactions_Accounts;
 
 ALTER TABLE Transactions
 DROP COLUMN AccountID;
+
+
+
+
+select*from Customers;
+
+describe Customers;
+
+INSERT INTO Customers
+(CustomerID, FirstName,  Email, Phone, DateOfBirth)
+VALUES
+(101,'Rahul','rahul@gmail.com','9876543210','1998-04-15'),
+(102,'Ram','ram@gmail.com','9870207441','1997-02-16'),
+(103,'Sita','sita@gmail.com','8907020607','1999-23-17'),
+(104,'Arya','arya@gmail.com','9764373179','2007-12-12'),
+(105,'Gauri','gauri@gmail.com','9823317979','2006-18-03');
+
+ALTER TABLE Customers
+MODIFY CustomerID  primary key;
+
+ALTER TABLE Customers
+ADD CONSTRAINT Customers PRIMARY KEY (CustomerID);
+
+
+CREATE TABLE Customers (
+    CustomerID INT PRIMARY KEY,
+    FirstName VARCHAR(50),
+    Email VARCHAR(100),
+    Phone VARCHAR(15),
+    DateOfBirth DATE
+);
+
+INSERT INTO Customers
+(CustomerID, FirstName, Email, Phone, DateOfBirth)
+VALUES
+(101, 'Rahul', 'rahul@gmail.com', '9876543210', '1998-04-15'),
+(102, 'Ram', 'ram@gmail.com', '9870207441', '1997-02-16'),
+(103, 'Sita', 'sita@gmail.com', '8907020607', '1999-03-17'),
+(104, 'Arya', 'arya@gmail.com', '9764373179', '2007-12-12'),
+(105, 'Gauri', 'gauri@gmail.com', '9823317979', '2006-03-18');
+
+
+DELETE FROM Customers;
+
+INSERT INTO Customers
+(CustomerID, FirstName, Email, Phone, DateOfBirth)
+VALUES
+(101, 'Rahul', 'rahul@gmail.com', '9876543210', '1998-04-15');
+
+INSERT INTO Customers
+(CustomerID, FirstName, Email, Phone, DateOfBirth)
+VALUES
+(102,'Sita','sita@gmail.com','7020244979','1999-03-16');
+
+INSERT INTO Customers
+(CustomerID, FirstName, Email, Phone, DateOfBirth)
+VALUES
+(103,'Arya','arya@gmail.com','9823317979','2007-05-12');
+INSERT INTO Customers
+(CustomerID, FirstName, Email, Phone, DateOfBirth)
+VALUES
+(104,'Aryan','aryan@gmali.com','8329460069','2005-02-10');
+INSERT INTO Customers
+(CustomerID, FirstName, Email, Phone, DateOfBirth)
+VALUES
+(105,'Usha','usha@gmail.com','9823317979','2006-07-27');
+
+SELECT * FROM Customers;
+INSERT INTO Accounts
+(AccountID, CustomerID, AccountType, Balance)
+VALUES
+(201,101,'Savings',25000);
+
+INSERT INTO Accounts
+(AccountID, CustomerID, AccountType, Balance)
+VALUES
+(202,102,'Savings',24000);
+INSERT INTO Accounts
+(AccountID, CustomerID, AccountType, Balance)
+VALUES
+(203,103,'Savings',26000);
+INSERT INTO Accounts
+(AccountID, CustomerID, AccountType, Balance)
+VALUES
+(204,104,'Savings',27000);
+INSERT INTO Accounts
+(AccountID, CustomerID, AccountType, Balance)
+VALUES
+(205,105,'Savings',28000);
+
+select*from Accounts;
+
+SET SQL_SAFE_UPDATES=0
+
+UPDATE Customers
+SET Phone='9999999999'
+WHERE CustomerID=101;
+
+SELECT * FROM Customers
+WHERE CustomerID = 101;
+
+UPDATE Customers
+SET Email='rahul@gmail.com'
+WHERE CustomerID=101;
+
+SELECT * FROM Customers
+WHERE CustomerID = 101;
+
+update accounts 
+set balance=30000
+where customerID=2001;
+
+select * from accounts;
+
+delete from transactions
+where transactionTD=302;
+select * from transactionns;
+
+delete from accounts 
+where accountID =202;
+
+
