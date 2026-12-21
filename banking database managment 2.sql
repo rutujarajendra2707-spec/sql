@@ -6,6 +6,7 @@ USE BankingDB;
 CREATE TABLE Customers (
     CustomerID INT,
     FirstName VARCHAR(50),
+    LastName  varchar(50),
     Email VARCHAR(100),
     Phone VARCHAR(20)
 );
@@ -139,13 +140,13 @@ select*from Customers;
 describe Customers;
 
 INSERT INTO Customers
-(CustomerID, FirstName,  Email, Phone, DateOfBirth)
+(CustomerID, FirstName, LastName, Email, Phone, DateOfBirth)
 VALUES
-(101,'Rahul','rahul@gmail.com','9876543210','1998-04-15'),
-(102,'Ram','ram@gmail.com','9870207441','1997-02-16'),
-(103,'Sita','sita@gmail.com','8907020607','1999-23-17'),
-(104,'Arya','arya@gmail.com','9764373179','2007-12-12'),
-(105,'Gauri','gauri@gmail.com','9823317979','2006-18-03');
+(101,'Rahul','Sherma','rahul@gmail.com','9876543210','1998-04-15',250000),
+(102,'Ram','Shinde','ram@gmail.com','9870207441','1997-02-16',15000),
+(103,'Sita','Raman','sita@gmail.com','8907020607','1999-23-17',50000),
+(104,'Arya','Patil','arya@gmail.com','9764373179','2007-12-12',75000),
+(105,'Gauri','Patare','gauri@gmail.com','9823317979','2006-18-03',75000);
 
 ALTER TABLE Customers
 MODIFY CustomerID  primary key;
@@ -157,45 +158,46 @@ ADD CONSTRAINT Customers PRIMARY KEY (CustomerID);
 CREATE TABLE Customers (
     CustomerID INT PRIMARY KEY,
     FirstName VARCHAR(50),
+    LastNmae varchar(50),
     Email VARCHAR(100),
     Phone VARCHAR(15),
     DateOfBirth DATE
 );
 
 INSERT INTO Customers
-(CustomerID, FirstName, Email, Phone, DateOfBirth)
+(CustomerID, FirstName, LastName, Email, Phone, DateOfBirth,)
 VALUES
-(101, 'Rahul', 'rahul@gmail.com', '9876543210', '1998-04-15'),
-(102, 'Ram', 'ram@gmail.com', '9870207441', '1997-02-16'),
-(103, 'Sita', 'sita@gmail.com', '8907020607', '1999-03-17'),
-(104, 'Arya', 'arya@gmail.com', '9764373179', '2007-12-12'),
-(105, 'Gauri', 'gauri@gmail.com', '9823317979', '2006-03-18');
+(101, 'Rahul','Sherma', 'rahul@gmail.com', '9876543210', '1998-04-15',250000),
+(102, 'Ram', 'ram@gmail.com', '9870207441', '1997-02-16',15000),
+(103, 'Sita', 'sita@gmail.com', '8907020607', '1999-03-17',50000),
+(104, 'Arya', 'arya@gmail.com', '9764373179', '2007-12-12',75000),
+(105, 'Gauri', 'gauri@gmail.com', '9823317979', '2006-03-18',75000);
 
-
+select* from Customers;
 DELETE FROM Customers;
 
 INSERT INTO Customers
 (CustomerID, FirstName, Email, Phone, DateOfBirth)
 VALUES
-(101, 'Rahul', 'rahul@gmail.com', '9876543210', '1998-04-15');
+(101, 'Rahul', 'rahul@gmail.com', '9876543210', '1998-04-15',250000);
 
 INSERT INTO Customers
 (CustomerID, FirstName, Email, Phone, DateOfBirth)
 VALUES
-(102,'Sita','sita@gmail.com','7020244979','1999-03-16');
+(102,'Sita','sita@gmail.com','7020244979','1999-03-16',15000);
 
 INSERT INTO Customers
 (CustomerID, FirstName, Email, Phone, DateOfBirth)
 VALUES
-(103,'Arya','arya@gmail.com','9823317979','2007-05-12');
+(103,'Arya','arya@gmail.com','9823317979','2007-05-12',50000);
 INSERT INTO Customers
 (CustomerID, FirstName, Email, Phone, DateOfBirth)
 VALUES
-(104,'Aryan','aryan@gmali.com','8329460069','2005-02-10');
+(104,'Aryan','aryan@gmali.com','8329460069','2005-02-10',75000);
 INSERT INTO Customers
 (CustomerID, FirstName, Email, Phone, DateOfBirth)
 VALUES
-(105,'Usha','usha@gmail.com','9823317979','2006-07-27');
+(105,'Usha','usha@gmail.com','9823317979','2006-07-27',75000);
 
 SELECT * FROM Customers;
 INSERT INTO Accounts
@@ -250,5 +252,189 @@ select * from transactionns;
 
 delete from accounts 
 where accountID =202;
+
+SELECT * FROM Customers;
+
+SELECT FirstName, Email, Phone
+FROM Customers;
+
+SELECT *
+FROM Accounts
+WHERE AccountType = 'Savings';
+
+SELECT *
+FROM Accounts
+where Balance>25000;
+
+SELECT *
+FROM Transactions
+WHERE Amount BETWEEN 5000 AND 20000;
+
+SELECT *
+FROM Customers
+WHERE CustomerID IN (101,102,103);
+
+SELECT *
+FROM Customers
+WHERE FirstName LIKE 'R%';
+
+select * from accounts;
+
+select *from accounts
+where balance<15000;
+
+select* from transactions
+where amount between 1000 and 10000;
+
+select* from coustomers
+where coustomerID in (104, 105);
+
+SELECT *
+FROM Customers
+WHERE Email LIKE 's%';
+
+
+SELECT *
+FROM Customers
+ORDER BY FirstName ASC;
+
+SELECT *
+FROM Accounts
+ORDER BY Balance DESC;
+
+SELECT DISTINCT AccountType
+FROM Accounts;
+
+SELECT *
+FROM Accounts
+ORDER BY Balance DESC
+LIMIT 3;
+
+SELECT *
+FROM Transactions
+LIMIT 5 OFFSET 2;
+
+select* from Customers
+order by Email ASC;
+
+select * from Transactions;
+
+select count(*) from Transactions;
+
+INSERT INTO Transactions
+(TransactionID, TransactionDate, Amount, TransactionType, AccountID)
+VALUES
+(101, '2026-12-01', 5000, 'Deposit', 201),
+(102, '2026-12-02', 7000, 'Withdrawal', 202),
+(103, '2026-12-03', 10000, 'Deposit', 203),
+(104, '2026-12-04', 3000, 'Withdrawal', 204),
+(105, '2026-12-05', 8000, 'Deposit', 205);
+
+select AccountID from Accounts;
+
+select *from Transactions;
+
+SELECT *
+FROM Customers
+ORDER BY FirstName ASC;
+
+SELECT *
+FROM Accounts
+ORDER BY Balance DESC;
+
+
+SELECT DISTINCT AccountType
+FROM Accounts;
+
+SELECT *
+FROM Accounts
+ORDER BY Balance DESC
+LIMIT 3;
+
+SELECT *
+FROM Transactions
+LIMIT 5 OFFSET 2;
+
+select * from customers
+order by Email ASC;
+
+select * from Transactions
+order by Amount DESC 
+limit 5;
+
+select distinct TransactionType 
+from Transactions;
+
+select * from Transactions 
+limit 4 offset 3;
+
+SELECT *
+FROM Customers
+WHERE Phone IS NULL;
+
+SELECT *
+FROM Customers
+WHERE Email IS NOT NULL;
+
+select * from customers
+where Email is NULL;
+
+select * from Accounts 
+where Balance is not null;
+
+SELECT AccountID,
+       Balance,
+       CASE
+           WHEN Balance >= 50000 THEN 'Premium Account'
+           WHEN Balance >= 25000 THEN 'Standard Account'
+           ELSE 'Basic Account'
+       END AS AccountCategory
+FROM Accounts;
+
+SELECT
+    TransactionID,
+    Amount,
+    CASE
+        WHEN Amount > 10000 THEN 'High Transaction'
+        WHEN Amount >= 5000 THEN 'Medium Transaction'
+        ELSE 'Low Transaction'
+    END AS Transaction_Category
+FROM Transactions;
+
+SELECT AccountID,
+       Balance,
+       RANK() OVER (ORDER BY Balance DESC) AS BalanceRank
+FROM Accounts;
+
+SELECT TransactionID,
+       Amount,
+       SUM(Amount) OVER (ORDER BY TransactionDate) AS RunningTotal
+FROM Transactions;
+
+SELECT TransactionID,
+       Amount,
+       AVG(Amount) OVER () AS AverageTransaction
+FROM Transactions;
+
+SELECT
+    CustomerID,
+    Balance,
+    RANK() OVER (ORDER BY Balance DESC) AS Customer_Rank
+FROM Accounts;
+
+SELECT
+    CustomerID,
+    Balance,
+    SUM(Balance) OVER (
+        ORDER BY CustomerID
+    ) AS Running_Total
+FROM Accounts;
+
+SELECT
+    TransactionID,
+    Amount,
+    MAX(Amount) OVER () AS Maximum_Transaction
+FROM Transactions;
+
 
 
