@@ -6,7 +6,6 @@ USE BankingDB;
 CREATE TABLE Customers (
     CustomerID INT,
     FirstName VARCHAR(50),
-    LastName  varchar(50),
     Email VARCHAR(100),
     Phone VARCHAR(20)
 );
@@ -142,11 +141,11 @@ describe Customers;
 INSERT INTO Customers
 (CustomerID, FirstName, LastName, Email, Phone, DateOfBirth)
 VALUES
-(101,'Rahul','Sherma','rahul@gmail.com','9876543210','1998-04-15',250000),
-(102,'Ram','Shinde','ram@gmail.com','9870207441','1997-02-16',15000),
-(103,'Sita','Raman','sita@gmail.com','8907020607','1999-23-17',50000),
-(104,'Arya','Patil','arya@gmail.com','9764373179','2007-12-12',75000),
-(105,'Gauri','Patare','gauri@gmail.com','9823317979','2006-18-03',75000);
+(101,'Rahul','rahul@gmail.com','9876543210','1998-04-15',250000),
+(102,'Ram','ram@gmail.com','9870207441','1997-02-16',15000),
+(103,'Sita','sita@gmail.com','8907020607','1999-23-17',50000),
+(104,'Arya','arya@gmail.com','9764373179','2007-12-12',75000),
+(105,'Gauri','gauri@gmail.com','9823317979','2006-18-03',75000);
 
 ALTER TABLE Customers
 MODIFY CustomerID  primary key;
@@ -775,6 +774,25 @@ on a.AccountID = t.AccountID
 where a.Balance > 3000
 order by a.Balance desc;
 
+select* from Transactions
+where Amount >
+(
+Select avg(Amount)
+from Transactions
+);
+
+select AccountID, AccountType,Balance,CustomerID
+from Accounts 
+where Balance > (select avg(Balance) from Accounts )
+order by Balance desc;
+
+select AccountID,AccountType,Balance,CustomerID 
+from Accounts 
+where AccountID in ( select AccountID from Transactions where TransactionType='Deposit');
+
+select AccountID,AccountType,Balance,CustomerID
+from Accounts
+where Balance = ( select max(Balance) from Accounts);
 
 
 
